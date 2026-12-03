@@ -8,7 +8,7 @@
    LAYOUT : une colonne de téléphone (max 620 px), accueil → séance → bilan ; #liste = liste à valider */
 #sb{--bg:#F7F3FC;--card:#fff;--ink:#26303c;--soft:#5f6773;--lil:#F2ECFA;--lild:#6B46A8;--line:#e4dcf1;
 --nom:#EAF2FC;--nomd:#2F6DB5;--adj:#EAF5EC;--adjd:#2E7D4F;--ver:#FCEEE8;--verd:#C0573A;--aux:#F2ECFA;--auxd:#6B46A8;
---adv:#FBF3E3;--advd:#8a6216;--det:#EEF0F3;--detd:#4d5560;--pro:#E3ECF4;--prod:#0E1B2A;--pre:#E7F5F4;--pred:#1f7a72;--int:#FDEBF3;--intd:#a3366c;
+--adv:#FBF3E3;--advd:#8a6216;--det:#EEF0F3;--detd:#4d5560;--pro:#E3ECF4;--prod:#0E1B2A;--pre:#E7F5F4;--pred:#1f7a72;--int:#FDEBF3;--intd:#a3366c;--con:#EAF6E6;--cond:#3d7a2a;
 --ok:#2E7D4F;--ko:#C0573A;
 font:16px/1.5 'Hanken Grotesk',-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);max-width:620px;margin:0 auto;padding:14px 14px 48px;box-sizing:border-box;text-align:left}
 #sb *{box-sizing:border-box;min-width:0}
@@ -60,8 +60,21 @@ font:16px/1.5 'Hanken Grotesk',-apple-system,Segoe UI,Arial,sans-serif;color:var
 #sb .go[disabled]{opacity:.4;cursor:default}
 #sb .go.alt{background:var(--lil);color:var(--lild)}
 #sb button:focus-visible{outline:3px solid var(--advd);outline-offset:2px}
-#sb .fb{border-radius:14px;padding:12px 14px;font-size:15px;margin:4px 0 8px}
+#sb .fb{border-radius:14px;padding:14px 14px;font-size:17px;margin:4px 0 8px}
 #sb .fb.okk{background:var(--adj);color:var(--adjd)}#sb .fb.koo{background:var(--ver);color:var(--verd)}
+#sb .tipbox{background:#F7F3FC;border-radius:14px;padding:12px 14px;margin-top:10px;color:var(--ink)}#sb .fb .tipbox{background:#fff}
+#sb .tipbox .tt{font-size:13px;font-weight:800;color:#6B46A8;letter-spacing:.03em}
+#sb .tipbox .formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 8px}
+#sb .tipbox .formula span{background:#EDE4F8;color:#4a2a86;font-weight:800;font-size:17px;border-radius:10px;padding:6px 11px;line-height:1.2}
+#sb .tipbox .formula i{font-style:normal;font-weight:800;font-size:18px;color:#9a8fb0}
+#sb .tipbox .sens{font-size:16px;line-height:1.45;margin:4px 0 0}
+#sb .tipbox .trap{font-size:15px;line-height:1.4;background:#FFF6DA;color:#5a4410;border-radius:10px;padding:7px 10px;margin:10px 0 0}
+#sb .fb .ex{margin:12px 0 2px;font-size:16px;color:var(--ink);line-height:1.45}#sb .fb .ex span{display:block;color:#6a6180;font-size:15px;margin-top:2px}
+#sb .jal{display:grid;gap:8px;margin:14px 0 4px;text-align:left}
+#sb .jal div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+#sb .jal b{font-size:16px;color:#fff}#sb .jal span{grid-column:1;font-size:14.5px;line-height:1.4;opacity:.92}
+#sb .jal em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:12.5px;font-weight:800;background:#F5C542;color:#3a2a00;border-radius:99px;padding:3px 10px;white-space:nowrap}
+#sb .lgt{margin:18px 0 8px;font-size:16px}
 #sb .fb .tip{display:block;margin-top:6px;color:var(--ink);font-size:14px}
 #sb .big{font-size:56px;font-weight:800;line-height:1;margin:6px 0}
 #sb .rev{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
@@ -76,6 +89,7 @@ font:16px/1.5 'Hanken Grotesk',-apple-system,Segoe UI,Arial,sans-serif;color:var
 #sb .n-pro{background:var(--pro);color:var(--prod);border-color:var(--prod)!important}
 #sb .n-pre{background:var(--pre);color:var(--pred);border-color:var(--pred)!important}
 #sb .n-int{background:var(--int);color:var(--intd);border-color:var(--intd)!important}
+#sb .n-con{background:var(--con);color:var(--cond);border-color:var(--cond)!important}
 #sb .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #sb .legend span{font-size:13px;font-weight:700;border-radius:99px;padding:4px 10px}
 #sb .soon{opacity:.55}
@@ -153,31 +167,86 @@ const DATA=[
 [2,'someany','I/pro have/ver some/det water/nom','S0 V1 C2-3','.','J\'ai de l\'eau.'],
 [2,'someany','I/pro don\'t/aux have/ver any/det money/nom','S0 V1-2 C3-4','.','Je n\'ai pas d\'argent.'],
 [2,'havegot','She/pro has/aux got/ver a/det dog/nom','S0 V1-2 C3-4','.','Elle a un chien.'],
-[2,'havegot','I/pro haven\'t/aux got/ver a/det car/nom','S0 V1-2 C3-4','.','Je n\'ai pas de voiture.']];
-const TIP={artadj:'L\'adjectif se place avant le nom, et il ne prend jamais de « s ».',
-ordre:'Plusieurs adjectifs : d\'abord l\'avis, puis la taille, l\'âge, la couleur, la matière, et le nom tout au bout.',
-dem:'this / these pour ce qui est près, that / those pour ce qui est loin, puis l\'adjectif, puis le nom.',
-poss:'my, your, his, her, our, their se placent tout devant, à la place de l\'article.',
-compose:'L\'adjectif composé prend des tirets et jamais de « s » : a ten-year-old boy.',
-nomadj:'Un nom placé devant un autre nom le décrit, comme un adjectif. Le nom principal est toujours le dernier.',
-pluriel:'Le « s » du pluriel va seulement sur le nom, jamais sur l\'adjectif.',
-be:'Ici, be est le verbe principal : sujet, be, puis ce qui décrit.',
-prog:'be + verbe en -ing : be devient auxiliaire, le verbe en -ing porte le sens.',
-can:'can + base verbale, sans « to » et sans « s ».',
-qbe:'Dans la question, be passe devant le sujet.',
-qdo:'Question : do / does, puis le sujet, puis la base verbale.',
-qcan:'Question : can, puis le sujet, puis la base verbale.',
-wh:'Mot question, puis auxiliaire ou be, puis sujet, puis le reste.',
-freq:'L\'adverbe de fréquence se glisse juste avant le verbe, mais après be.',
-obj:'Le pronom complément (me, him, her, us, them) se place après le verbe.',
-someany:'some dans une phrase affirmative, any dans une négation ou une question.',
-havegot:'have got / has got veut dire « posséder » ; à la négation : haven\'t got / hasn\'t got.'};
-const NAT={det:'article / déterminant',adj:'adjectif',nom:'nom',pro:'pronom',aux:'auxiliaire / modal',ver:'verbe',adv:'adverbe',pre:'préposition',int:'mot question'};
-const NATS={det:'déterminant',adj:'adjectif',nom:'nom',pro:'pronom',aux:'modal / aux.',ver:'verbe',adv:'adverbe',pre:'préposition',int:'mot question'};
-const FUN={D:['Déterminant','det'],X:['Description','adj'],P:['Nom principal','nom'],S:['Sujet','pro'],V:['Verbe','ver'],A:['Adverbe glissé','adv'],C:['Complément','pre'],Q:['Mot question','int']};
+[2,'havegot','I/pro haven\'t/aux got/ver a/det car/nom','S0 V1-2 C3-4','.','Je n\'ai pas de voiture.'],
+[3,'fut','I/pro will/aux send/ver the/det report/nom tomorrow/adv','S0 V1-2 C3-4 C5','.','J\'enverrai le rapport demain.'],
+[3,'fut','We/pro won\'t/aux be/ver late/adj tonight/adv','S0 V1-2 C3 C4','.','Nous ne serons pas en retard ce soir.'],
+[3,'oblig','You/pro must/aux show/ver your/det passport/nom','S0 V1-2 C3-4','.','Vous devez montrer votre passeport.'],
+[3,'oblig','You/pro mustn\'t/aux leave/ver your/det bag/nom here/adv','S0 V1-2 C3-4 C5','.','Tu ne dois pas laisser ton sac ici.'],
+[3,'oblig','You/pro can\'t/aux park/ver here/adv','S0 V1-2 C3','.','Tu n\'as pas le droit de te garer ici.'],
+[3,'conseil','You/pro should/aux drink/ver more/det water/nom','S0 V1-2 C3-4','.','Tu devrais boire plus d\'eau.'],
+[3,'conseil','You/pro shouldn\'t/aux skip/ver breakfast/nom','S0 V1-2 C3','.','Tu ne devrais pas sauter le petit-déjeuner.'],
+[3,'sugg','You/pro could/aux try/ver this/det restaurant/nom','S0 V1-2 C3-4','.','Tu pourrais essayer ce restaurant.'],
+[3,'sugg','Could/aux we/pro meet/ver earlier/adv','V0 S1 V2 C3','?','Est-ce qu\'on pourrait se voir plus tôt ?'],
+[3,'proba','It/pro may/aux rain/ver this/det afternoon/nom','S0 V1-2 C3-4','.','Il se peut qu\'il pleuve cet après-midi.'],
+[3,'proba','She/pro might/aux join/ver us/pro for/pre dinner/nom','S0 V1-2 C3 C4-5','.','Elle va peut-être se joindre à nous pour le dîner.'],
+[3,'proba','He/pro must/aux be/ver very/adv tired/adj','S0 V1-2 C3-4','.','Il doit être très fatigué.'],
+[3,'perm','May/aux I/pro sit/ver here/adv','V0 S1 V2 C3','?','Puis-je m\'asseoir ici ?'],
+[3,'perm','Can/aux I/pro use/ver your/det phone/nom','V0 S1 V2 C3-4','?','Je peux utiliser ton téléphone ?'],
+[3,'souhait','I/pro would/aux like/ver a/det cup/nom of/pre coffee/nom','S0 V1-2 C3-6','.','J\'aimerais une tasse de café.'],
+[3,'souhait','Would/aux you/pro like/ver some/det tea/nom','V0 S1 V2 C3-4','?','Tu voudrais du thé ?'],
+[3,'pret','I/pro visited/ver Paris/nom last/adj summer/nom','S0 V1 C2 C3-4','.','J\'ai visité Paris l\'été dernier.'],
+[3,'pret','She/pro didn\'t/aux go/ver to/pre the/det meeting/nom yesterday/adv','S0 V1-2 C3-5 C6','.','Elle n\'est pas allée à la réunion hier.'],
+[3,'pret','Did/aux they/pro watch/ver the/det movie/nom last/adj night/nom','V0 S1 V2 C3-4 C5-6','?','Est-ce qu\'ils ont regardé le film hier soir ?'],
+[3,'pastcont','They/pro were/aux watching/ver TV/nom at/pre home/nom','S0 V1-2 C3 C4-5','.','Ils regardaient la télé à la maison.'],
+[3,'pastcont','She/pro was/aux sleeping/ver at/pre midnight/nom','S0 V1-2 C3-4','.','Elle dormait à minuit.'],
+[3,'pp','We/pro have/aux finished/ver the/det project/nom','S0 V1-2 C3-4','.','Nous avons terminé le projet.'],
+[3,'pp','She/pro has/aux already/adv finished/ver her/det coffee/nom','S0 V1 A2 V3 C4-5','.','Elle a déjà fini son café.'],
+[3,'pp','They/pro haven\'t/aux called/ver me/pro yet/adv','S0 V1-2 C3 C4','.','Ils ne m\'ont pas encore appelé.'],
+[3,'pp','Have/aux you/pro ever/adv been/ver to/pre London/nom','V0 S1 A2 V3 C4-5','?','Es-tu déjà allé à Londres ?'],
+[3,'ppfor','I/pro have/aux worked/ver here/adv for/pre two/det years/nom','S0 V1-2 C3 C4-6','.','Je travaille ici depuis deux ans.'],
+[3,'ppfor','I/pro have/aux been/aux waiting/ver for/pre an/det hour/nom','S0 V1-3 C4-6','.','J\'attends depuis une heure.'],
+[3,'pastperf','The/det film/nom had/aux already/adv started/ver','S0-1 V2 A3 V4','.','Le film avait déjà commencé.'],
+[3,'imper','Close/ver the/det window/nom','V0 C1-2','.','Ferme la fenêtre.'],
+[3,'imper','Don\'t/aux worry/ver','V0-1','.','Ne t\'inquiète pas.'],
+[3,'lets','Let\'s/ver buy/ver a/det new/adj T-shirt/nom for/pre your/det sister\'s/nom birthday/nom','V0-1 C2-4 C5-8','.','Achetons un nouveau T-shirt pour l\'anniversaire de ta sœur.'],
+[3,'lets','Let\'s/ver meet/ver at/pre the/det station/nom','V0-1 C2-4','.','Retrouvons-nous à la gare.'],
+[3,'lets','Let\'s/ver not/adv talk/ver about/pre work/nom tonight/adv','V0-2 C3-4 C5','.','Ne parlons pas de travail ce soir.'],
+[3,'whatabout','What/int about/pre going/ver to/pre the/det beach/nom','Q0-1 V2 C3-5','?','Et si on allait à la plage ?'],
+[3,'whatabout','What/int about/pre inviting/ver your/det neighbours/nom for/pre dinner/nom','Q0-1 V2 C3-4 C5-6','?','Et si on invitait tes voisins à dîner ?'],
+[3,'whatabout','How/int about/pre trying/ver the/det new/adj Italian/adj restaurant/nom','Q0-1 V2 C3-6','?','Et si on essayait le nouveau restaurant italien ?'],
+[3,'whydont','Why/int don\'t/aux we/pro take/ver the/det train/nom instead/adv','Q0 V1 S2 V3 C4-5 C6','?','Pourquoi ne pas prendre plutôt le train ?'],
+[3,'whydont','Why/int don\'t/aux you/pro call/ver your/det brother/nom','Q0 V1 S2 V3 C4-5','?','Pourquoi tu n\'appelles pas ton frère ?'],
+[4,'ing','Before/pre going/ver to/pre bed,/nom the/det kids/nom kissed/ver their/det parents/nom','B0-3 S4-5 V6 C7-8','.','Avant d\'aller se coucher, les enfants ont embrassé leurs parents.'],
+[4,'ing','After/pre finishing/ver work,/nom she/pro went/ver to/pre the/det gym/nom','B0-2 S3 V4 C5-7','.','Après avoir fini le travail, elle est allée à la salle de sport.'],
+[4,'ing','While/con sleeping,/ver he/pro heard/ver a/det strange/adj noise/nom','B0-1 S2 V3 C4-6','.','En dormant, il a entendu un bruit étrange.'],
+[4,'ing','Instead/pre of/pre waiting,/ver we/pro took/ver a/det taxi/nom','B0-2 S3 V4 C5-6','.','Au lieu d\'attendre, nous avons pris un taxi.'],
+[4,'ing','Without/pre saying/ver a/det word,/nom she/pro left/ver the/det room/nom','B0-3 S4 V5 C6-7','.','Sans dire un mot, elle a quitté la pièce.'],
+[4,'quand','When/con I/pro arrived,/ver the/det film/nom had/aux already/adv started/ver','B0-2 S3-4 V5 A6 V7','.','Quand je suis arrivé, le film avait déjà commencé.'],
+[4,'quand','I/pro was/aux reading/ver a/det book/nom when/con you/pro called/ver','S0 V1-2 C3-4 B5-7','.','Je lisais un livre quand tu as appelé.'],
+[4,'quand','While/con we/pro were/aux cooking,/ver the/det phone/nom rang/ver','B0-3 S4-5 V6','.','Pendant que nous cuisinions, le téléphone a sonné.'],
+[4,'quand','As/con soon/adv as/con I/pro get/ver home,/adv I/pro will/aux call/ver you/pro','B0-5 S6 V7-8 C9','.','Dès que je rentre, je t\'appelle.'],
+[4,'quand','Wait/ver here/adv until/con I/pro come/ver back/adv','V0 C1 B2-5','.','Attends ici jusqu\'à ce que je revienne.'],
+[4,'quand','After/con the/det meeting/nom ended,/ver we/pro went/ver for/pre lunch/nom','B0-3 S4 V5 C6-7','.','Après la fin de la réunion, nous sommes allés déjeuner.'],
+[4,'cause','We/pro stayed/ver at/pre home/nom because/con it/pro was/aux raining/ver','S0 V1 C2-3 B4-7','.','Nous sommes restés à la maison parce qu\'il pleuvait.'],
+[4,'cause','Although/con she/pro was/ver tired,/adj she/pro finished/ver the/det report/nom','B0-3 S4 V5 C6-7','.','Bien qu\'elle soit fatiguée, elle a fini le rapport.'],
+[4,'cause','I/pro can\'t/aux come/ver because/con I/pro am/aux working/ver','S0 V1-2 B3-6','.','Je ne peux pas venir parce que je travaille.'],
+[4,'cause','He/pro went/ver out/adv although/con it/pro was/ver cold/adj','S0 V1 C2 B3-6','.','Il est sorti même s\'il faisait froid.'],
+[4,'si1','If/con it/pro rains,/ver we/pro will/aux stay/ver at/pre home/nom','B0-2 S3 V4-5 C6-7','.','S\'il pleut, nous resterons à la maison.'],
+[4,'si1','If/con you/pro hurry,/ver you/pro will/aux catch/ver the/det train/nom','B0-2 S3 V4-5 C6-7','.','Si tu te dépêches, tu auras le train.'],
+[4,'si1','Unless/con you/pro hurry,/ver you/pro won\'t/aux catch/ver the/det train/nom','B0-2 S3 V4-5 C6-7','.','À moins de te dépêcher, tu n\'auras pas le train.'],
+[4,'si2','If/con I/pro won/ver the/det lottery,/nom I/pro would/aux travel/ver around/pre the/det world/nom','B0-4 S5 V6-7 C8-10','.','Si je gagnais au loto, je ferais le tour du monde.'],
+[4,'si2','If/con I/pro had/ver more/det time,/nom I/pro would/aux learn/ver the/det piano/nom','B0-4 S5 V6-7 C8-9','.','Si j\'avais plus de temps, j\'apprendrais le piano.'],
+[4,'rel','The/det woman/nom who/pro lives/ver upstairs/adv is/ver a/det doctor/nom','S0-1 B2-4 V5 C6-7','.','La femme qui habite au-dessus est médecin.'],
+[4,'rel','The/det book/nom that/pro I/pro bought/ver yesterday/adv is/ver great/adj','S0-1 B2-5 V6 C7','.','Le livre que j\'ai acheté hier est super.'],
+[4,'rel','I/pro have/ver a/det friend/nom who/pro speaks/ver Chinese/nom','S0 V1 C2-3 B4-6','.','J\'ai un ami qui parle chinois.'],
+[4,'rel','The/det train/nom which/pro leaves/ver at/pre noon/nom is/ver full/adj','S0-1 B2-5 V6 C7','.','Le train qui part à midi est complet.'],
+[4,'that','I/pro think/ver that/con she/pro is/ver right/adj','S0 V1 B2-5','.','Je pense qu\'elle a raison.'],
+[4,'that','I/pro hope/ver you/pro pass/ver your/det exam/nom','S0 V1 B2-5','.','J\'espère que tu réussiras ton examen.'],
+[4,'that','She/pro said/ver that/con she/pro was/ver busy/adj','S0 V1 B2-5','.','Elle a dit qu\'elle était occupée.'],
+[4,'sothat','I/pro was/ver so/adv tired/adj that/con I/pro fell/ver asleep/adj','S0 V1 C2-3 B4-7','.','J\'étais si fatigué que je me suis endormi.'],
+[4,'wish','I/pro wish/ver I/pro knew/ver the/det answer/nom','S0 V1 B2-5','.','J\'aimerais connaître la réponse.'],
+[4,'wish','I/pro wish/ver I/pro had/ver more/det time/nom','S0 V1 B2-5','.','Si seulement j\'avais plus de temps.']];
+const TIP={"artadj": ["L’adjectif", "article + adjectif + nom", "L’adjectif se met avant le nom.", "Jamais de « s » à l’adjectif."], "ordre": ["Plusieurs adjectifs", "avis + taille + âge + couleur + matière + nom", "Le nom arrive tout au bout.", ""], "dem": ["Ce, cet, ces", "this / these / that / those + nom", "this, these : près de moi. That, those : loin de moi.", ""], "poss": ["Mon, ton, son…", "my / your / his / her / our / their + nom", "Le possessif prend la place de l’article.", "Jamais « the my car »."], "compose": ["L’adjectif composé", "a + mot-mot + nom", "Les mots s’attachent par des tirets.", "Jamais de « s » : a ten-year-old boy."], "nomadj": ["Un nom qui décrit", "nom qui décrit + nom principal", "Le premier nom joue le rôle d’un adjectif.", "Le nom principal est toujours le dernier."], "pluriel": ["Le pluriel", "adjectif + nom + s", "Le « s » va seulement sur le nom.", "Jamais sur l’adjectif."], "be": ["Être", "sujet + be + description", "Ici, be est le verbe principal.", ""], "prog": ["En train de…", "be + verbe-ing", "be sert d’auxiliaire, le verbe en -ing porte le sens.", ""], "can": ["Pouvoir, savoir faire", "can + base verbale", "« Je peux », « je sais ».", "Sans « to », sans « s »."], "qbe": ["La question avec be", "be + sujet + … ?", "be passe devant le sujet.", ""], "qdo": ["La question avec do", "do / does + sujet + base verbale ?", "do porte la question, le verbe reste à la base.", "Le « s » passe sur does : Does she like… ?"], "qcan": ["La question avec can", "can + sujet + base verbale ?", "can passe devant le sujet.", ""], "wh": ["Le mot question", "mot question + auxiliaire + sujet + verbe ?", "Le mot question ouvre la phrase.", ""], "freq": ["Always, often, never…", "sujet + adverbe + verbe", "L’adverbe se glisse juste avant le verbe.", "Avec be, il se met après : She is always late."], "obj": ["Me, him, her…", "verbe + me / him / her / us / them", "Le pronom complément se place après le verbe.", ""], "someany": ["Some ou any", "some → phrase affirmative", "any → négation ou question.", ""], "havegot": ["Avoir, posséder", "have got / has got + nom", "Veut dire « posséder ».", "À la négation : haven’t got / hasn’t got."], "lets": ["Proposer : « faisons… »", "Let’s + base verbale", "On propose de faire quelque chose ensemble.", "Sans « to ». À la négation : let’s not + base verbale."], "whatabout": ["Proposer : « et si on… ? »", "What about / How about + verbe-ing ?", "On lance une idée.", "Après about, le verbe prend toujours -ing."], "whydont": ["Proposer : « pourquoi ne pas… ? »", "Why don’t we / you + base verbale ?", "Une suggestion aimable, pas un reproche.", ""], "fut": ["Le futur", "will + base verbale", "Une décision, une promesse pour plus tard.", "À la négation : won’t."], "oblig": ["Devoir, ne pas avoir le droit", "must + base verbale", "must : une obligation.", "mustn’t / can’t : une interdiction."], "conseil": ["Conseiller", "should + base verbale", "Un conseil ou une suggestion : « tu devrais ».", "Sans « to »."], "sugg": ["Proposer en douceur", "could + base verbale", "« Tu pourrais… », « on pourrait… »", "Dans la question, could passe devant le sujet."], "proba": ["Peut-être, sûrement", "may / might + base verbale", "may, might : peut-être.", "must be : j’en suis presque sûr."], "perm": ["Demander la permission", "May I / Can I + base verbale ?", "May I est plus poli que Can I.", ""], "souhait": ["Je voudrais", "would like + nom", "would like = « je voudrais », poli.", "Dans la question, would passe devant le sujet."], "pret": ["Le prétérit", "verbe-ed (ou forme irrégulière)", "Une action terminée, à un moment précis du passé : yesterday, last summer.", "Négation et question : did / didn’t + base verbale."], "pastcont": ["Le passé en -ing", "was / were + verbe-ing", "Une action en cours dans le passé.", ""], "pp": ["Le present perfect", "have / has + participe passé", "Le lien entre le passé et maintenant : already, yet, ever.", ""], "ppfor": ["Depuis", "have + participe passé + for / since", "for, since = « depuis ».", "Le français dit « je travaille ici depuis », l’anglais « I have worked here for »."], "pastperf": ["Le past perfect", "had + participe passé", "Une action déjà finie avant une autre, dans le passé.", ""], "imper": ["L’ordre, le conseil direct", "base verbale seule", "Pas de sujet.", "À la négation : Don’t + base verbale."], "ing": ["Avant de, après avoir, en…", "before / after / while / without / instead of + verbe-ing", "Une subordonnée sans sujet.", "En tête de phrase, elle prend une virgule."], "quand": ["Quand, pendant que, dès que", "when / while / as soon as / until + sujet + verbe", "La subordonnée de temps.", "Après when et as soon as : le présent, même pour parler du futur."], "cause": ["Parce que, bien que", "because / although + sujet + verbe", "because = parce que. Although = bien que, même si.", ""], "si1": ["Si… (ça peut arriver)", "If + présent , will + base verbale", "Une condition qui peut vraiment arriver.", "Jamais will juste après if. Unless = « à moins que »."], "si2": ["Si… (on imagine)", "If + prétérit , would + base verbale", "Une hypothèse, un rêve.", ""], "rel": ["Qui, que", "nom + who / which / that + verbe", "La relative se colle juste après le nom qu’elle décrit.", "who : une personne. Which : une chose. That : les deux."], "that": ["Je pense que…", "think / hope / say + (that) + phrase", "that peut disparaître sans changer le sens.", ""], "sothat": ["Si… que", "so + adjectif + that + phrase", "« J’étais si fatigué que… »", ""], "wish": ["Si seulement…", "I wish + prétérit", "Un souhait sur le présent.", ""]};
+const NAT={det:'article / déterminant',adj:'adjectif',nom:'nom',pro:'pronom',aux:'auxiliaire / modal',ver:'verbe',adv:'adverbe',pre:'préposition',int:'mot question',con:'conjonction'};
+const NATS={det:'déterminant',adj:'adjectif',nom:'nom',pro:'pronom',aux:'modal / aux.',ver:'verbe',adv:'adverbe',pre:'préposition',int:'mot question',con:'conjonction'};
+const FUN={D:['Déterminant','det'],X:['Description','adj'],P:['Nom principal','nom'],S:['Sujet','pro'],V:['Verbe','ver'],A:['Adverbe glissé','adv'],C:['Complément','pre'],Q:['Mot question','int'],B:['Subordonnée','aux']};
 const FHELP={1:'Déterminant : a, the, this, my… · Description : ce qui décrit le nom · Nom principal : la chose dont on parle.',
-2:'Sujet : qui fait l\'action · Verbe : auxiliaire, modal ou verbe · Adverbe glissé : always, often, easily… à l\'intérieur du verbe · Complément : quoi ? où ? quand ? comment ?'};
-const LVNAME={1:'Le groupe du nom',2:'La phrase simple',3:'La phrase complexe'};
+2:'Sujet : qui fait l\'action · Verbe : auxiliaire, modal ou verbe · Adverbe glissé : always, often, easily… à l\'intérieur du verbe · Complément : quoi ? où ? quand ? comment ?',
+3:'Sujet : qui fait l\'action · Verbe : modal ou auxiliaire + verbe (will send, have finished…) · Adverbe glissé : already, ever… · Complément : quoi ? où ? quand ?',
+4:'Subordonnée : le bloc qui commence par before, when, if, because, who… · puis le sujet, le verbe et le complément de la phrase principale.'};
+const LVNAME={1:'Le groupe du nom',2:'La phrase simple',3:'Les temps et les modaux',4:'La phrase complexe'};
+const JAL={1:'jalon 1',2:'jalon 1',3:'jalon 2',4:'jalon 3'};
+const LIVE=4; /* les 4 niveaux validés le 03/12/2026 */
 const KEEP=new Set(['I','English']);
 const P=DATA.map((d,i)=>{const w=d[2].split(' ').map(x=>{const k=x.lastIndexOf('/');return{t:x.slice(0,k),n:x.slice(k+1)}});
  const b=d[3].split(' ').map(x=>{const f=x[0],[a,z]=x.slice(1).split('-').map(Number);return{f,a,z:z===undefined?a:z}});
@@ -224,9 +293,9 @@ function home(){const t=today(),all=Object.values(S.c);const due=Object.entries(
  V.innerHTML=`<div class="hero">${logo}<h1>🧪 Syntax Lab</h1><p class="soft">Le labo où l'on dissèque une phrase anglaise, mot par mot, puis où on la recompose. 10 expériences, 5 minutes.</p>
  <button class="go" id="start">${due?`Commencer · ${due} à revoir`:'Commencer la séance'}</button></div>
  <div class="stats"><div class="stat"><b>${due}</b><span>à revoir aujourd'hui</span></div><div class="stat"><b>${done}</b><span>expériences réussies</span></div><div class="stat"><b>${S.lv}</b><span>niveau ouvert</span></div></div>
- <div class="card"><h3>Mes niveaux</h3>${[1,2,3].map(l=>`<div class="lv ${l>2?'soon':''}"><span class="pill">${l}</span><div style="flex:2"><b>${LVNAME[l]}</b><div class="bar" style="margin-top:6px"><i style="width:${l>2?0:lvl(l)}%"></i></div></div><span class="small">${l>2?'bientôt':l>S.lv?'🔒':lvl(l)+' %'}</span></div>`).join('')}
+ <div class="card"><h3>Mes niveaux</h3>${[1,2,3,4].map(l=>`<div class="lv ${l>LIVE?'soon':''}"><span class="pill">${l}</span><div style="flex:2"><b>${LVNAME[l]}</b><div class="bar" style="margin-top:6px"><i style="width:${l>LIVE?0:lvl(l)}%"></i></div></div><span class="small">${l>LIVE?'bientôt':l>S.lv?'🔒':lvl(l)+' %'}</span></div>`).join('')}
  <p class="small" style="margin-top:8px">Le niveau suivant s'ouvre à 8 sur 10, deux séances de suite, une fois les deux tiers des phrases du niveau découvertes.</p></div>
- <div class="card"><h3>Les couleurs des mots</h3><div class="legend">${Object.keys(NAT).map(k=>`<span class="n-${k}">${NAT[k]}</span>`).join('')}</div>
+ <div class="card"><h3>Les couleurs des mots</h3><div class="legend">${Object.keys(NAT).filter(k=>k!=='con'||S.lv>=4).map(k=>`<span class="n-${k}">${NAT[k]}</span>`).join('')}</div>
  <p class="small" style="margin-top:10px">Ce que tu rates revient demain, puis dans 3 jours et dans 7 jours, avec une phrase jumelle. Tout reste sur ce téléphone.</p></div>`;
  V.querySelector('#start').onclick=()=>run(build())}
 let Q,qi,score,miss;
@@ -237,7 +306,7 @@ function head(p,m){return `<div class="top"><div class="bar"><i style="width:${q
 function ask(){const [pi,m]=Q[qi].split('-').map(Number),p=P[pi];
  const words=p.w,units=m===1?words.map((w,i)=>({t:w.t+(i===words.length-1?p.end:''),k:w.n})):p.b.map(b=>({t:words.slice(b.a,b.z+1).map(w=>w.t).join(' ')+(b.z===words.length-1?p.end:''),k:b.f}));
  if(m===3)return build3(p);
- const lab=m===1?Object.fromEntries(Object.keys(NAT).filter(k=>p.lv>1||['det','adj','nom'].includes(k)).map(k=>[k,NATS[k]])):Object.fromEntries(Object.entries(FUN).filter(([k])=>p.lv===1?'DXP'.includes(k):'SVACQ'.includes(k)).map(([k,v])=>[k,v[0]]));
+ const lab=m===1?Object.fromEntries(Object.keys(NAT).filter(k=>k==='con'?p.lv===4:p.lv>1||['det','adj','nom'].includes(k)).map(k=>[k,NATS[k]])):Object.fromEntries(Object.entries(FUN).filter(([k])=>(p.lv===1?'DXP':p.lv===4?'SVACB':'SVACQ').includes(k)).map(([k,v])=>[k,v[0]]));
  const cls=k=>m===1?'n-'+k:'n-'+FUN[k][1];
  const ans=units.map(()=>null);let sel=0,checked=false;
  const draw=()=>{V.querySelector('.sent').innerHTML=units.map((u,i)=>{const a=checked&&ans[i]!==u.k?u.k:ans[i];return `<button class="w ${a?'set '+cls(a):''} ${!checked&&i===sel?'sel':''} ${checked?(ans[i]===u.k?'good':'bad'):''}" data-i="${i}">${esc(u.t)}${a?`<small>${esc(lab[a])}</small>`:''}</button>`}).join('');
@@ -251,7 +320,7 @@ function ask(){const [pi,m]=Q[qi].split('-').map(Number),p=P[pi];
   ans.forEach((a,i)=>{if(a!==units[i].k){const key=units[i].k+'>'+a;S.conf[key]=(S.conf[key]||0)+1;if(m===1&&S.conf[key]>=3){S.focus={n:units[i].k,d:today()+1};S.conf[key]=0;S.flag=units[i].k+'>'+a}}});
   done(p,m,ok);draw();V.querySelector('#chk').disabled=false};
  V.querySelector('#quit').onclick=home;draw()}
-function build3(p){const toks=p.w.map(w=>(KEEP.has(w.t)?w.t:w.t[0].toLowerCase()+w.t.slice(1)));let order=toks.map((_,i)=>i);
+function build3(p){const toks=p.w.map(w=>{const t=w.t.replace(/,$/,'');return KEEP.has(t)?t:t[0].toLowerCase()+t.slice(1)});let order=toks.map((_,i)=>i);
  do{order.sort(()=>Math.random()-.5)}while(order.length>1&&order.every((v,i)=>v===i));
  let chosen=[],checked=false;
  const draw=()=>{V.querySelector('.slots').innerHTML=chosen.length?chosen.map((w,i)=>`<button class="w set ${checked?'n-'+p.w[w].n:''}" data-s="${i}">${esc(toks[w])}</button>`).join('')+(checked?`<b>${esc(p.end)}</b>`:''):'<span class="small" style="padding:6px">Ta phrase se construit ici</span>';
@@ -261,18 +330,27 @@ function build3(p){const toks=p.w.map(w=>(KEEP.has(w.t)?w.t:w.t[0].toLowerCase()
  <div class="slots"></div><div class="sent"></div><div id="fb"></div><button class="go" id="chk" disabled>Vérifier</button>`;
  V.querySelector('.sent').onclick=e=>{const b=e.target.closest('.w');if(!b||checked)return;chosen.push(+b.dataset.w);draw()};
  V.querySelector('.slots').onclick=e=>{const b=e.target.closest('.w');if(!b||checked)return;chosen.splice(+b.dataset.s,1);draw()};
- V.querySelector('#chk').onclick=()=>{if(checked){next();return}checked=true;const ok=chosen.map(w=>toks[w]).join(' ')===toks.join(' ');
+ V.querySelector('#chk').onclick=()=>{if(checked){next();return}checked=true;const ok=alts(p,toks).includes(chosen.map(w=>toks[w]).join(' ').toLowerCase());
   if(!ok)chosen=toks.map((_,i)=>i);done(p,3,ok);draw()};
  V.querySelector('#quit').onclick=home;draw()}
+const MOV=new Set(['when','while','because','although','if','unless','before','after','as']);
+const TIME=new Set(['today','tomorrow','tonight','now','yesterday','last','next','every']);
+function alts(p,toks){const L=a=>a.join(' ').toLowerCase(),bl=p.b.map(b=>toks.slice(b.a,b.z+1)),out=[L(toks)],fb=p.b[0],lb=p.b[p.b.length-1];
+ if(p.end!=='?'&&fb.f==='B')out.push(L([...toks.slice(fb.z+1),...bl[0]]));
+ if(p.end==='.'&&p.b.length>1&&((lb.f==='B'&&MOV.has(toks[lb.a].toLowerCase()))||(lb.f==='C'&&TIME.has(toks[lb.a].toLowerCase()))))out.push(L([...bl[bl.length-1],...toks.slice(0,lb.a)]));
+ return out}
+function tipBox(tag){const t=TIP[tag];if(!t)return'';const f=t[1].split(' + ').map(x=>`<span>${esc(x)}</span>`).join('<i>+</i>');
+ return `<div class="tipbox"><div class="tt">💡 ${esc(t[0])}</div><div class="formula">${f}</div>${t[2]?`<p class="sens">${esc(t[2])}</p>`:''}${t[3]?`<p class="trap">⚠️ ${esc(t[3])}</p>`:''}</div>`}
+function tipTxt(tag){const t=TIP[tag];return t?`${t[0]} : ${t[1]}. ${t[2]} ${t[3]}`:''}
 function done(p,m,ok){grade(cid(p.i,m),ok);if(ok)score++;else miss.push(cid(p.i,m));save();
  const full=p.w.map(w=>w.t).join(' ')+p.end;
  V.querySelector('#fb').innerHTML=`<div class="fb ${ok?'okk':'koo'}"><b>${ok?'Bravo !':'Pas tout à fait.'}</b> ${ok?'':'Elle revient demain, avec une phrase jumelle.'}
- <span class="tip">💡 ${esc(TIP[p.tag])}</span><span class="tip"><b>${esc(full)}</b> · ${esc(p.fr)}</span></div>`;
+ ${tipBox(p.tag)}<p class="ex"><b>${esc(full)}</b><span>${esc(p.fr)}</span></p></div>`;
  V.querySelector('#chk').textContent=qi+1<Q.length?'Continuer':'Voir mon bilan'}
 function next(){qi++;if(qi<Q.length)ask();else bilan()}
 function bilan(){const t=today(),cur=S.lv;S.h.push({d:t,s:score,n:Q.length,lv:cur});let up=false;
  const last=S.h.filter(h=>h.lv===cur&&h.n>=10).slice(-2);const seen=P.filter(q=>q.lv===cur&&st(cid(q.i,1))).length,need=Math.ceil(P.filter(q=>q.lv===cur).length*2/3);
- if(cur<2&&last.length===2&&last.every(h=>h.s>=8)&&seen>=need){S.lv=cur+1;up=true}
+ if(cur<LIVE&&last.length===2&&last.every(h=>h.s>=8)&&seen>=need){S.lv=cur+1;up=true}
  const flag=S.flag;S.flag=null;save();
  const buckets={1:[],3:[],7:[]};Object.entries(S.c).forEach(([id,c])=>{if(c.done)return;const g=c.d-t;const k=g<=1?1:g<=3?3:g<=7?7:0;if(k&&buckets[k].length<3)buckets[k].push(id)});
  const nm=id=>{const [pi,m]=id.split('-').map(Number);return `<em>${esc(P[pi].w.map(w=>w.t).join(' '))}</em> · ${MODES[m].toLowerCase()}`};
@@ -283,10 +361,14 @@ function bilan(){const t=today(),cur=S.lv;S.h.push({d:t,s:score,n:Q.length,lv:cu
  <button class="go" id="bk" style="margin-top:14px">Retour à l'accueil</button>`;
  V.querySelector('#bk').onclick=home}
 /* ---------- liste à valider (#liste) ---------- */
-function liste(){V.innerHTML=`<div class="hero">${logo}<h1>🧪 Syntax Lab · les 60 phrases</h1><p class="soft">Liste à valider avant la mise en ligne. Vocabulaire des leçons TPS 1 à 15 (articles, pluriels, be, présent en -ing, questions, démonstratifs, can, pronoms compléments, some / any, have got, possession).</p><div class="legend" style="justify-content:center">${Object.keys(NAT).map(k=>`<span class="n-${k}">${NAT[k]}</span>`).join('')}</div></div>
- ${[1,2].map(l=>`<div class="card"><h2>Niveau ${l} · ${LVNAME[l]}</h2><table><tbody>${P.filter(p=>p.lv===l).map((p,j)=>`<tr><td class="small" style="width:2.2em">${p.i+1}</td><td><div class="chips">${p.w.map((w,i)=>`<span class="n-${w.n}">${esc(w.t)}${i===p.w.length-1?esc(p.end):''}</span>`).join('')}</div>
+function liste(){V.innerHTML=`<div class="hero">${logo}<h1>🧪 Syntax Lab</h1><p class="soft">Une phrase anglaise, disséquée mot par mot, puis recomposée.<br>4 niveaux, un par étape du programme :</p>
+<div class="jal"><div><b>Niveaux 1 et 2</b><span>Jalon 1 · les leçons TPS</span><em>✅ validés</em></div>
+<div><b>Niveau 3</b><span>Jalon 2 · The Power of Intentions<br>les temps et les modaux</span><em>✅ validé</em></div>
+<div><b>Niveau 4</b><span>Jalon 3 · Link &amp; Argue<br>la phrase complexe, les subordonnées</span><em>✅ validé</em></div></div>
+<h3 class="lgt">🎨 Les couleurs des mots</h3><div class="legend" style="justify-content:center">${Object.keys(NAT).map(k=>`<span class="n-${k}">${NAT[k]}</span>`).join('')}</div></div>
+ ${[1,2,3,4].map(l=>`<div class="card"><h2>Niveau ${l} · ${LVNAME[l]} <span class="small">(${JAL[l]})</span>${l>LIVE?' <span class="pill" style="background:#FFF6DA;color:#8a6216">à valider</span>':' <span class="pill" style="background:var(--adj);color:var(--adjd)">validé</span>'}</h2><table><tbody>${P.filter(p=>p.lv===l).map((p,j)=>`<tr><td class="small" style="width:2.2em">${p.i+1}</td><td><div class="chips">${p.w.map((w,i)=>`<span class="n-${w.n}">${esc(w.t)}${i===p.w.length-1?esc(p.end):''}</span>`).join('')}</div>
  <div class="blk">${p.b.map(b=>`<span><b>${esc(p.w.slice(b.a,b.z+1).map(w=>w.t).join(' '))}</b> · ${esc(FUN[b.f][0])}</span>`).join('')}</div>
- <div class="small" style="margin-top:4px">${esc(p.fr)} · 💡 ${esc(TIP[p.tag])}</div></td></tr>`).join('')}</tbody></table></div>`).join('')}
+ <div class="small" style="margin-top:4px;font-size:14px">${esc(p.fr)}</div>${tipBox(p.tag)}</td></tr>`).join('')}</tbody></table></div>`).join('')}
  <p class="small" style="margin-top:12px">Chaque phrase sert 3 fois : nature des mots, fonction des blocs, remise en ordre.</p><button class="go alt" id="bk">Retour à l'accueil</button>`;V.querySelector('#bk').onclick=()=>{home();scrollTo(0,0)}}
 const route=()=>location.hash==='#liste'?liste():home();
 window.SB={P,get S(){return S},today,FUN};
