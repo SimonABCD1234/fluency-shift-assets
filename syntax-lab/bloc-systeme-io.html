@@ -1,0 +1,295 @@
+<div id="sbwrap" style="background:#F7F3FC;border-radius:18px;padding:4px 0;text-align:left">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : outil d'adhérent Fluency Shift, doux et joueur, famille des Cartes de mémoire
+   IDEA   : le laboratoire du savant fou : on dissèque une phrase, chaque nature de mot a la couleur de son éprouvette ; 🧪 signe l'outil
+   PICTURE: bannière violette d'éprouvettes qui bouillonnent de mots, puis la phrase au centre
+   COLOUR and TYPE : lilas HCS + pastels des Cartes de mémoire ; Hanken Grotesk
+   LAYOUT : une colonne de téléphone (max 620 px), accueil → séance → bilan ; #liste = liste à valider */
+#sb{--bg:#F7F3FC;--card:#fff;--ink:#26303c;--soft:#5f6773;--lil:#F2ECFA;--lild:#6B46A8;--line:#e4dcf1;
+--nom:#EAF2FC;--nomd:#2F6DB5;--adj:#EAF5EC;--adjd:#2E7D4F;--ver:#FCEEE8;--verd:#C0573A;--aux:#F2ECFA;--auxd:#6B46A8;
+--adv:#FBF3E3;--advd:#8a6216;--det:#EEF0F3;--detd:#4d5560;--pro:#E3ECF4;--prod:#0E1B2A;--pre:#E7F5F4;--pred:#1f7a72;--int:#FDEBF3;--intd:#a3366c;
+--ok:#2E7D4F;--ko:#C0573A;
+font:16px/1.5 'Hanken Grotesk',-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);max-width:620px;margin:0 auto;padding:14px 14px 48px;box-sizing:border-box;text-align:left}
+#sb *{box-sizing:border-box;min-width:0}
+
+#sb h1{font-size:30px;line-height:1.1;margin:6px 0 6px;font-weight:800}
+#sb h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+#sb h3{font-size:17px;margin:0 0 6px}
+#sb p{margin:0 0 10px}
+#sb .soft{color:var(--soft)}#sb .small{font-size:13px;color:var(--soft)}
+#sb .hero{background:#2a1250;border-radius:22px;overflow:hidden;padding:0 0 20px;text-align:center;color:#fff}
+#sb .hero>*:not(.banner){margin-left:18px;margin-right:18px}
+#sb .hero .soft{color:#dccff5}#sb .hero h1,#sb .hero h2{color:#fff}#sb .hero .big{color:#fff}
+#sb .hero .go{background:#F5C542;color:#2a1250;width:calc(100% - 36px)}#sb .hero .pill{background:rgba(255,255,255,.14);color:#fff;margin-top:4px}
+#sb .banner{display:block;width:100%;height:auto;margin-bottom:12px}
+#sb .bub{animation:sbup 3.2s ease-in-out infinite}
+@keyframes sbup{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#sb .bub{animation:none}}
+
+#sb .card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
+#sb .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+#sb .stat{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+#sb .stat b{display:block;font-size:26px;font-weight:800;color:var(--lild);line-height:1.1}
+#sb .stat span{font-size:13px;color:var(--soft)}
+#sb .lv{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+#sb .lv:first-of-type{border-top:0}
+#sb .lv .bar{flex:1}
+#sb .pill{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--lil);color:var(--lild)}
+#sb .bar{height:8px;border-radius:9px;background:var(--lil);overflow:hidden}
+#sb .bar i{display:block;height:100%;background:var(--lild);border-radius:9px;transition:width .3s}
+#sb .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#sb .top .bar{flex:1}
+#sb .x{font:inherit;border:0;background:none;color:var(--soft);cursor:pointer;min-height:44px;padding:0 6px}
+#sb .q{font-size:15px;color:var(--soft);margin:10px 0 12px}
+#sb .fr{font-size:20px;font-weight:700;margin:6px 0 12px;color:var(--ink)}
+#sb .sent{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+#sb .w{font:inherit;font-size:18px;font-weight:700;border:2px dashed var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 11px;cursor:pointer;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+#sb .w small{font-size:11px;font-weight:700;margin-top:3px}
+#sb .w.sel{outline:3px solid var(--lild);outline-offset:2px}
+#sb .w.set{border-style:solid}
+#sb .w.good small::after{content:" ✓";color:var(--ok)}
+#sb .w.bad{animation:sbshake .35s}#sb .w.bad small::before{content:"✗ → ";color:var(--ko)}
+@keyframes sbshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){#sb .w.bad{animation:none}#sb .bar i{transition:none}}
+#sb .pal{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#sb .pal button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:99px;padding:9px 12px;cursor:pointer;min-height:40px}
+#sb .help{font-size:13px;color:var(--soft);margin:0 0 12px}
+#sb .slots{display:flex;flex-wrap:wrap;gap:6px;min-height:62px;padding:8px;border-radius:14px;background:var(--lil);margin-bottom:12px;align-items:center}
+#sb .go{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:16px;padding:14px;background:var(--lild);color:#fff;cursor:pointer;width:100%;min-height:52px;margin-top:6px}
+#sb .go[disabled]{opacity:.4;cursor:default}
+#sb .go.alt{background:var(--lil);color:var(--lild)}
+#sb button:focus-visible{outline:3px solid var(--advd);outline-offset:2px}
+#sb .fb{border-radius:14px;padding:12px 14px;font-size:15px;margin:4px 0 8px}
+#sb .fb.okk{background:var(--adj);color:var(--adjd)}#sb .fb.koo{background:var(--ver);color:var(--verd)}
+#sb .fb .tip{display:block;margin-top:6px;color:var(--ink);font-size:14px}
+#sb .big{font-size:56px;font-weight:800;line-height:1;margin:6px 0}
+#sb .rev{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+#sb .rev li{background:var(--lil);border-radius:12px;padding:10px 12px;font-size:15px}
+#sb .rev b{color:var(--lild)}
+#sb .n-nom{background:var(--nom);color:var(--nomd);border-color:var(--nomd)!important}
+#sb .n-adj{background:var(--adj);color:var(--adjd);border-color:var(--adjd)!important}
+#sb .n-ver{background:var(--ver);color:var(--verd);border-color:var(--verd)!important}
+#sb .n-aux{background:var(--aux);color:var(--auxd);border-color:var(--auxd)!important}
+#sb .n-adv{background:var(--adv);color:var(--advd);border-color:var(--advd)!important}
+#sb .n-det{background:var(--det);color:var(--detd);border-color:var(--detd)!important}
+#sb .n-pro{background:var(--pro);color:var(--prod);border-color:var(--prod)!important}
+#sb .n-pre{background:var(--pre);color:var(--pred);border-color:var(--pred)!important}
+#sb .n-int{background:var(--int);color:var(--intd);border-color:var(--intd)!important}
+#sb .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#sb .legend span{font-size:13px;font-weight:700;border-radius:99px;padding:4px 10px}
+#sb .soon{opacity:.55}
+#sb table{width:100%;border-collapse:collapse;font-size:14px}
+#sb td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:top}
+#sb .chips{display:flex;flex-wrap:wrap;gap:4px}
+#sb .chips span{font-weight:700;border-radius:8px;padding:2px 7px;font-size:14px}
+#sb .blk{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#sb .blk span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:1px 6px;color:var(--soft)}
+#sb .blk b{color:var(--ink)}
+</style>
+<div id="sb"><div id="view"><p class="soft">Chargement…</p></div></div>
+<script>{
+/* ---------- LES 60 PHRASES ----------
+   format : [niveau, règle, "mot/nature …", "blocs", ponctuation, traduction]
+   natures : det article ou déterminant · adj adjectif · nom nom · pro pronom · aux auxiliaire ou modal · ver verbe · adv adverbe · pre préposition · int mot question
+   blocs N1 : D déterminant · X description · P nom principal ; N2 : S sujet · V verbe · A adverbe glissé · C complément · Q mot question */
+const DATA=[
+[1,'artadj','a/det big/adj house/nom','D0 X1 P2','','une grande maison'],
+[1,'artadj','an/det old/adj car/nom','D0 X1 P2','','une vieille voiture'],
+[1,'artadj','the/det red/adj bag/nom','D0 X1 P2','','le sac rouge'],
+[1,'artadj','a/det beautiful/adj garden/nom','D0 X1 P2','','un beau jardin'],
+[1,'ordre','a/det beautiful/adj old/adj red/adj car/nom','D0 X1-3 P4','','une belle vieille voiture rouge'],
+[1,'ordre','a/det small/adj black/adj dog/nom','D0 X1-2 P3','','un petit chien noir'],
+[1,'ordre','a/det lovely/adj little/adj white/adj house/nom','D0 X1-3 P4','','une jolie petite maison blanche'],
+[1,'ordre','the/det big/adj old/adj wooden/adj table/nom','D0 X1-3 P4','','la grande vieille table en bois'],
+[1,'ordre','a/det nice/adj new/adj leather/nom bag/nom','D0 X1-3 P4','','un joli sac en cuir neuf'],
+[1,'dem','this/det blue/adj dress/nom','D0 X1 P2','','cette robe bleue'],
+[1,'dem','those/det tall/adj trees/nom','D0 X1 P2','','ces grands arbres-là'],
+[1,'dem','these/det new/adj shoes/nom','D0 X1 P2','','ces chaussures neuves'],
+[1,'dem','that/det small/adj café/nom','D0 X1 P2','','ce petit café-là'],
+[1,'poss','my/det little/adj brother/nom','D0 X1 P2','','mon petit frère'],
+[1,'poss','her/det new/adj phone/nom','D0 X1 P2','','son nouveau téléphone (à elle)'],
+[1,'poss','our/det old/adj friends/nom','D0 X1 P2','','nos vieux amis'],
+[1,'compose','a/det blue-eyed/adj bird/nom','D0 X1 P2','','un oiseau aux yeux bleus'],
+[1,'compose','a/det ten-year-old/adj boy/nom','D0 X1 P2','','un garçon de dix ans'],
+[1,'compose','a/det two-hour/adj meeting/nom','D0 X1 P2','','une réunion de deux heures'],
+[1,'compose','a/det long-haired/adj cat/nom','D0 X1 P2','','un chat à poils longs'],
+[1,'compose','a/det five-star/adj hotel/nom','D0 X1 P2','','un hôtel cinq étoiles'],
+[1,'nomadj','a/det coffee/nom table/nom','D0 X1 P2','','une table basse'],
+[1,'nomadj','a/det bedroom/nom window/nom','D0 X1 P2','','une fenêtre de chambre'],
+[1,'nomadj','the/det bus/nom station/nom','D0 X1 P2','','la gare routière'],
+[1,'nomadj','a/det city/nom map/nom','D0 X1 P2','','un plan de la ville'],
+[1,'nomadj','a/det summer/nom holiday/nom','D0 X1 P2','','des vacances d\'été'],
+[1,'nomadj','an/det expensive/adj hotel/nom room/nom','D0 X1-2 P3','','une chambre d\'hôtel chère'],
+[1,'pluriel','two/det big/adj boxes/nom','D0 X1 P2','','deux grandes boîtes'],
+[1,'pluriel','three/det small/adj children/nom','D0 X1 P2','','trois petits enfants'],
+[1,'pluriel','some/det fresh/adj apples/nom','D0 X1 P2','','des pommes fraîches'],
+[2,'be','I/pro am/ver ready/adj','S0 V1 C2','.','Je suis prêt.'],
+[2,'be','She/pro is/ver my/det best/adj friend/nom','S0 V1 C2-4','.','Elle est ma meilleure amie.'],
+[2,'be','They/pro are/ver very/adv tired/adj','S0 V1 C2-3','.','Ils sont très fatigués.'],
+[2,'be','We/pro are/ver at/pre home/nom','S0 V1 C2-3','.','Nous sommes à la maison.'],
+[2,'prog','She/pro is/aux working/ver now/adv','S0 V1-2 C3','.','Elle est en train de travailler en ce moment.'],
+[2,'prog','They/pro are/aux playing/ver in/pre the/det garden/nom','S0 V1-2 C3-5','.','Ils jouent dans le jardin.'],
+[2,'prog','I/pro am/aux reading/ver a/det good/adj book/nom','S0 V1-2 C3-5','.','Je lis un bon livre.'],
+[2,'prog','It/pro is/aux raining/ver today/adv','S0 V1-2 C3','.','Il pleut aujourd\'hui.'],
+[2,'can','He/pro can/aux drive/ver a/det big/adj truck/nom','S0 V1-2 C3-5','.','Il sait conduire un gros camion.'],
+[2,'can','We/pro can\'t/aux come/ver tonight/adv','S0 V1-2 C3','.','Nous ne pouvons pas venir ce soir.'],
+[2,'can','She/pro can/aux easily/adv swim/ver across/pre the/det lake/nom','S0 V1 A2 V3 C4-6','.','Elle peut traverser le lac à la nage sans peine.'],
+[2,'qbe','Are/ver you/pro ready/adj','V0 S1 C2','?','Tu es prêt ?'],
+[2,'qbe','Is/aux she/pro playing/ver outside/adv','V0 S1 V2 C3','?','Est-ce qu\'elle joue dehors ?'],
+[2,'qdo','Do/aux you/pro often/adv travel/ver abroad/adv','V0 S1 A2 V3 C4','?','Est-ce que tu voyages souvent à l\'étranger ?'],
+[2,'qdo','Does/aux he/pro like/ver coffee/nom','V0 S1 V2 C3','?','Est-ce qu\'il aime le café ?'],
+[2,'qdo','Do/aux they/pro have/ver any/det children/nom','V0 S1 V2 C3-4','?','Est-ce qu\'ils ont des enfants ?'],
+[2,'qcan','Can/aux you/pro help/ver me/pro','V0 S1 V2 C3','?','Tu peux m\'aider ?'],
+[2,'qcan','Can/aux she/pro speak/ver English/nom','V0 S1 V2 C3','?','Est-ce qu\'elle sait parler anglais ?'],
+[2,'wh','Where/int are/aux you/pro going/ver','Q0 V1 S2 V3','?','Où est-ce que tu vas ?'],
+[2,'wh','What/int is/ver your/det name/nom','Q0 V1 S2-3','?','Comment tu t\'appelles ?'],
+[2,'freq','I/pro always/adv drink/ver tea/nom in/pre the/det morning/nom','S0 A1 V2 C3 C4-6','.','Je bois toujours du thé le matin.'],
+[2,'freq','She/pro is/ver often/adv late/adj','S0 V1 A2 C3','.','Elle est souvent en retard.'],
+[2,'freq','We/pro never/adv eat/ver meat/nom','S0 A1 V2 C3','.','Nous ne mangeons jamais de viande.'],
+[2,'freq','He/pro usually/adv takes/ver the/det bus/nom','S0 A1 V2 C3-4','.','Il prend d\'habitude le bus.'],
+[2,'obj','I/pro love/ver her/pro','S0 V1 C2','.','Je l\'aime.'],
+[2,'obj','She/pro knows/ver them/pro very/adv well/adv','S0 V1 C2 C3-4','.','Elle les connaît très bien.'],
+[2,'someany','I/pro have/ver some/det water/nom','S0 V1 C2-3','.','J\'ai de l\'eau.'],
+[2,'someany','I/pro don\'t/aux have/ver any/det money/nom','S0 V1-2 C3-4','.','Je n\'ai pas d\'argent.'],
+[2,'havegot','She/pro has/aux got/ver a/det dog/nom','S0 V1-2 C3-4','.','Elle a un chien.'],
+[2,'havegot','I/pro haven\'t/aux got/ver a/det car/nom','S0 V1-2 C3-4','.','Je n\'ai pas de voiture.']];
+const TIP={artadj:'L\'adjectif se place avant le nom, et il ne prend jamais de « s ».',
+ordre:'Plusieurs adjectifs : d\'abord l\'avis, puis la taille, l\'âge, la couleur, la matière, et le nom tout au bout.',
+dem:'this / these pour ce qui est près, that / those pour ce qui est loin, puis l\'adjectif, puis le nom.',
+poss:'my, your, his, her, our, their se placent tout devant, à la place de l\'article.',
+compose:'L\'adjectif composé prend des tirets et jamais de « s » : a ten-year-old boy.',
+nomadj:'Un nom placé devant un autre nom le décrit, comme un adjectif. Le nom principal est toujours le dernier.',
+pluriel:'Le « s » du pluriel va seulement sur le nom, jamais sur l\'adjectif.',
+be:'Ici, be est le verbe principal : sujet, be, puis ce qui décrit.',
+prog:'be + verbe en -ing : be devient auxiliaire, le verbe en -ing porte le sens.',
+can:'can + base verbale, sans « to » et sans « s ».',
+qbe:'Dans la question, be passe devant le sujet.',
+qdo:'Question : do / does, puis le sujet, puis la base verbale.',
+qcan:'Question : can, puis le sujet, puis la base verbale.',
+wh:'Mot question, puis auxiliaire ou be, puis sujet, puis le reste.',
+freq:'L\'adverbe de fréquence se glisse juste avant le verbe, mais après be.',
+obj:'Le pronom complément (me, him, her, us, them) se place après le verbe.',
+someany:'some dans une phrase affirmative, any dans une négation ou une question.',
+havegot:'have got / has got veut dire « posséder » ; à la négation : haven\'t got / hasn\'t got.'};
+const NAT={det:'article / déterminant',adj:'adjectif',nom:'nom',pro:'pronom',aux:'auxiliaire / modal',ver:'verbe',adv:'adverbe',pre:'préposition',int:'mot question'};
+const NATS={det:'déterminant',adj:'adjectif',nom:'nom',pro:'pronom',aux:'modal / aux.',ver:'verbe',adv:'adverbe',pre:'préposition',int:'mot question'};
+const FUN={D:['Déterminant','det'],X:['Description','adj'],P:['Nom principal','nom'],S:['Sujet','pro'],V:['Verbe','ver'],A:['Adverbe glissé','adv'],C:['Complément','pre'],Q:['Mot question','int']};
+const FHELP={1:'Déterminant : a, the, this, my… · Description : ce qui décrit le nom · Nom principal : la chose dont on parle.',
+2:'Sujet : qui fait l\'action · Verbe : auxiliaire, modal ou verbe · Adverbe glissé : always, often, easily… à l\'intérieur du verbe · Complément : quoi ? où ? quand ? comment ?'};
+const LVNAME={1:'Le groupe du nom',2:'La phrase simple',3:'La phrase complexe'};
+const KEEP=new Set(['I','English']);
+const P=DATA.map((d,i)=>{const w=d[2].split(' ').map(x=>{const k=x.lastIndexOf('/');return{t:x.slice(0,k),n:x.slice(k+1)}});
+ const b=d[3].split(' ').map(x=>{const f=x[0],[a,z]=x.slice(1).split('-').map(Number);return{f,a,z:z===undefined?a:z}});
+ return{i,lv:d[0],tag:d[1],w,b,end:d[4],fr:d[5]}});
+const MODES={1:'Nature des mots',2:'Fonction des blocs',3:'Remettre dans l\'ordre'};
+/* ---------- mémoire (sur ce téléphone seulement) ---------- */
+const KEY='hcs_syntax_lab_v1';let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.c=S.c||{};S.lv=S.lv||1;S.h=S.h||[];S.conf=S.conf||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const off=()=>{try{return +localStorage.getItem('sb_off')||0}catch(e){return 0}};
+const today=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)+off()};
+const STEP=[1,3,7];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cid=(p,m)=>p+'-'+m;
+const st=id=>S.c[id];
+function grade(id,ok){const t=today();let c=S.c[id]||{s:0,k:0};
+ if(ok){c.k=(c.k||0)+1;if(c.k>=4){c.done=1;c.d=t+9999}else if(c.k===3){c.d=t+30}else c.d=t+STEP[Math.min(c.k,2)]}
+ else{c.k=0;c.done=0;c.d=t+1;const [p,m]=id.split('-').map(Number);
+  const tw=P.filter(q=>q.tag===P[p].tag&&q.i!==p).sort((a,b)=>(st(cid(a.i,m))?1:0)-(st(cid(b.i,m))?1:0))[0];
+  if(tw){const x=S.c[cid(tw.i,m)];if(!x||x.done||x.d>t+1)S.c[cid(tw.i,m)]=Object.assign(x||{k:0},{d:t+1,done:0,tw:1})}}
+ S.c[id]=c}
+function unlocked(p,m){if(m===1)return true;const c=st(cid(p,m-1));return !!c&&(c.k>=1||c.done)}
+function build(){const t=today(),out=[],has=id=>out.includes(id);
+ // 1. mini-série sur une confusion
+ if(S.focus&&S.focus.d<=t){const nat=S.focus.n;P.filter(p=>p.lv<=S.lv&&p.w.some(w=>w.n===nat)).slice(0,40).sort(()=>Math.random()-.5).slice(0,5).forEach(p=>out.push(cid(p.i,1)));S.focus=null}
+ // 2. ce qui est dû
+ Object.entries(S.c).filter(([id,c])=>!c.done&&c.d<=t).sort((a,b)=>a[1].d-b[1].d).forEach(([id])=>{if(out.length<10&&!has(id))out.push(id)});
+ // 3. une sur cinq des niveaux d'avant
+ if(S.lv>1){const old=P.filter(p=>p.lv<S.lv).sort(()=>Math.random()-.5).slice(0,2);old.forEach(p=>{const id=cid(p.i,3);if(out.length<10&&!has(id))out.push(id)})}
+ // 4. du nouveau, dans l'ordre : nature, puis fonction, puis construire
+ const room=10-out.length,quota={3:Math.ceil(room/3),2:Math.ceil(room/3),1:room};
+ for(const m of [3,2,1]){let n=0;for(const p of P){if(out.length>=10||n>=quota[m])break;const id=cid(p.i,m);if(p.lv===S.lv&&!st(id)&&unlocked(p.i,m)&&!has(id)){out.push(id);n++}}}
+ out.sort(()=>Math.random()-.5);
+ for(const p of P){if(out.length>=10)break;for(const m of [1,2,3]){const id=cid(p.i,m);if(out.length<10&&p.lv<=S.lv&&!st(id)&&unlocked(p.i,m)&&!has(id))out.push(id)}}
+ return out}
+/* ---------- écrans ---------- */
+const V=document.getElementById('view');
+const tube=(x,c,h,w)=>`<g transform="translate(${x} 0)"><rect x="-15" y="62" width="30" height="112" rx="15" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><clipPath id="t${x}"><rect x="-13" y="64" width="26" height="108" rx="13"/></clipPath><rect clip-path="url(#t${x})" x="-13" y="${172-h}" width="26" height="${h}" fill="${c}"/><rect x="-9" y="74" width="4" height="80" rx="2" fill="rgba(255,255,255,.35)"/><rect x="-19" y="56" width="38" height="9" rx="4" fill="rgba(255,255,255,.7)"/>${w?`<g class="bub" style="animation-delay:${x%7/3}s"><circle cx="0" cy="32" r="21" fill="${c}" opacity=".95"/><text x="0" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#1d0f3a">${w}</text></g>`:''}</g>`;
+const logo=`<svg class="banner" viewBox="0 0 600 200" role="img" aria-label="Des éprouvettes de laboratoire remplies de mots qui bouillonnent"><defs><radialGradient id="lg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#7a4fd0"/><stop offset="1" stop-color="#2a1250"/></radialGradient></defs><rect width="600" height="200" fill="url(#lg)"/>${[[40,30],[120,18],[205,40],[290,14],[380,34],[470,20],[560,42],[520,90],[60,110],[330,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity=".7"/>`).join('')}<text x="300" y="132" text-anchor="middle" font-size="150" font-weight="800" fill="rgba(255,255,255,.06)">∞</text><rect x="20" y="172" width="560" height="10" rx="5" fill="rgba(255,255,255,.18)"/>${tube(110,'#6fb0f5',70,'the')+tube(190,'#57cf92',95,'blue')+tube(410,'#b892f5',85,'can')+tube(490,'#f4c64f',60,'often')}<g transform="translate(300 0)"><path d="M-14 60 v34 l-38 70 q-6 12 8 12 h88 q14 0 8 -12 l-38 -70 v-34 z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.6)" stroke-width="2.5"/><path d="M-37 140 h74 l13 24 q4 10 -6 10 h-88 q-10 0 -6 -10 z" fill="#f08a6a"/><rect x="-20" y="54" width="40" height="9" rx="4" fill="rgba(255,255,255,.7)"/><g class="bub" style="animation-delay:.6s"><circle cx="0" cy="28" r="23" fill="#f08a6a"/><text x="0" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#1d0f3a">swim</text></g><circle class="bub" cx="-12" cy="120" r="5" fill="rgba(255,255,255,.5)"/><circle class="bub" style="animation-delay:1.2s" cx="10" cy="128" r="4" fill="rgba(255,255,255,.5)"/></g></svg>`;
+function home(){const t=today(),all=Object.values(S.c);const due=Object.entries(S.c).filter(([i,c])=>!c.done&&c.d<=t).length;
+ const done=all.filter(c=>c.done||c.k>=3).length;
+ const lvl=l=>{const ids=P.filter(p=>p.lv===l).flatMap(p=>[1,2,3].map(m=>cid(p.i,m)));const ok=ids.filter(id=>st(id)&&st(id).k>=1).length;return Math.round(ok/ids.length*100)};
+ V.innerHTML=`<div class="hero">${logo}<h1>🧪 Syntax Lab</h1><p class="soft">Le labo où l'on dissèque une phrase anglaise, mot par mot, puis où on la recompose. 10 expériences, 5 minutes.</p>
+ <button class="go" id="start">${due?`Commencer · ${due} à revoir`:'Commencer la séance'}</button></div>
+ <div class="stats"><div class="stat"><b>${due}</b><span>à revoir aujourd'hui</span></div><div class="stat"><b>${done}</b><span>expériences réussies</span></div><div class="stat"><b>${S.lv}</b><span>niveau ouvert</span></div></div>
+ <div class="card"><h3>Mes niveaux</h3>${[1,2,3].map(l=>`<div class="lv ${l>2?'soon':''}"><span class="pill">${l}</span><div style="flex:2"><b>${LVNAME[l]}</b><div class="bar" style="margin-top:6px"><i style="width:${l>2?0:lvl(l)}%"></i></div></div><span class="small">${l>2?'bientôt':l>S.lv?'🔒':lvl(l)+' %'}</span></div>`).join('')}
+ <p class="small" style="margin-top:8px">Le niveau suivant s'ouvre à 8 sur 10, deux séances de suite, une fois les deux tiers des phrases du niveau découvertes.</p></div>
+ <div class="card"><h3>Les couleurs des mots</h3><div class="legend">${Object.keys(NAT).map(k=>`<span class="n-${k}">${NAT[k]}</span>`).join('')}</div>
+ <p class="small" style="margin-top:10px">Ce que tu rates revient demain, puis dans 3 jours et dans 7 jours, avec une phrase jumelle. Tout reste sur ce téléphone.</p></div>`;
+ V.querySelector('#start').onclick=()=>run(build())}
+let Q,qi,score,miss;
+function run(list){if(!list.length){V.innerHTML=`<div class="hero">${logo}<h2>Tout est à jour 🎉</h2><p class="soft">Rien à revoir aujourd'hui. Reviens demain.</p><button class="go alt" id="bk">Retour</button></div>`;V.querySelector('#bk').onclick=home;return}
+ Q=list;qi=0;score=0;miss=[];ask()}
+function head(p,m){return `<div class="top"><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><span class="small">${qi+1} / ${Q.length}</span><button class="x" id="quit">✕ Pause</button></div>
+ <span class="pill">Niveau ${p.lv} · ${MODES[m]}</span>${st(cid(p.i,m))?` <span class="pill" style="background:var(--adv);color:var(--advd)">à revoir</span>`:''}`}
+function ask(){const [pi,m]=Q[qi].split('-').map(Number),p=P[pi];
+ const words=p.w,units=m===1?words.map((w,i)=>({t:w.t+(i===words.length-1?p.end:''),k:w.n})):p.b.map(b=>({t:words.slice(b.a,b.z+1).map(w=>w.t).join(' ')+(b.z===words.length-1?p.end:''),k:b.f}));
+ if(m===3)return build3(p);
+ const lab=m===1?Object.fromEntries(Object.keys(NAT).filter(k=>p.lv>1||['det','adj','nom'].includes(k)).map(k=>[k,NATS[k]])):Object.fromEntries(Object.entries(FUN).filter(([k])=>p.lv===1?'DXP'.includes(k):'SVACQ'.includes(k)).map(([k,v])=>[k,v[0]]));
+ const cls=k=>m===1?'n-'+k:'n-'+FUN[k][1];
+ const ans=units.map(()=>null);let sel=0,checked=false;
+ const draw=()=>{V.querySelector('.sent').innerHTML=units.map((u,i)=>{const a=checked&&ans[i]!==u.k?u.k:ans[i];return `<button class="w ${a?'set '+cls(a):''} ${!checked&&i===sel?'sel':''} ${checked?(ans[i]===u.k?'good':'bad'):''}" data-i="${i}">${esc(u.t)}${a?`<small>${esc(lab[a])}</small>`:''}</button>`}).join('');
+  V.querySelector('#chk').disabled=ans.includes(null)};
+ V.innerHTML=`${head(p,m)}<p class="q">${m===1?'Touche un mot, puis sa nature.':'Touche un bloc, puis son rôle dans la phrase.'}</p>
+ <div class="sent"></div><div class="pal">${Object.entries(lab).map(([k,v])=>`<button class="${cls(k)}" data-k="${k}">${esc(v)}</button>`).join('')}</div>
+ <p class="help">${m===2?esc(FHELP[p.lv]):p.lv===1?'Ici, chaque mot est un déterminant, un adjectif ou un nom.':''}</p><div id="fb"></div><button class="go" id="chk" disabled>Vérifier</button>`;
+ V.querySelector('.sent').onclick=e=>{const b=e.target.closest('.w');if(!b||checked)return;sel=+b.dataset.i;draw()};
+ V.querySelector('.pal').onclick=e=>{const b=e.target.closest('button');if(!b||checked)return;ans[sel]=b.dataset.k;const n=ans.indexOf(null);if(n>=0)sel=n;draw()};
+ V.querySelector('#chk').onclick=()=>{if(checked){next();return}checked=true;const ok=ans.every((a,i)=>a===units[i].k);
+  ans.forEach((a,i)=>{if(a!==units[i].k){const key=units[i].k+'>'+a;S.conf[key]=(S.conf[key]||0)+1;if(m===1&&S.conf[key]>=3){S.focus={n:units[i].k,d:today()+1};S.conf[key]=0;S.flag=units[i].k+'>'+a}}});
+  done(p,m,ok);draw();V.querySelector('#chk').disabled=false};
+ V.querySelector('#quit').onclick=home;draw()}
+function build3(p){const toks=p.w.map(w=>(KEEP.has(w.t)?w.t:w.t[0].toLowerCase()+w.t.slice(1)));let order=toks.map((_,i)=>i);
+ do{order.sort(()=>Math.random()-.5)}while(order.length>1&&order.every((v,i)=>v===i));
+ let chosen=[],checked=false;
+ const draw=()=>{V.querySelector('.slots').innerHTML=chosen.length?chosen.map((w,i)=>`<button class="w set ${checked?'n-'+p.w[w].n:''}" data-s="${i}">${esc(toks[w])}</button>`).join('')+(checked?`<b>${esc(p.end)}</b>`:''):'<span class="small" style="padding:6px">Ta phrase se construit ici</span>';
+  V.querySelector('.sent').innerHTML=order.filter(w=>!chosen.includes(w)).map(w=>`<button class="w" data-w="${w}">${esc(toks[w])}</button>`).join('');
+  V.querySelector('#chk').disabled=chosen.length<toks.length&&!checked};
+ V.innerHTML=`${head(p,3)}<p class="q">Remets les mots dans l'ordre pour dire :</p><p class="fr">${esc(p.fr)}</p>
+ <div class="slots"></div><div class="sent"></div><div id="fb"></div><button class="go" id="chk" disabled>Vérifier</button>`;
+ V.querySelector('.sent').onclick=e=>{const b=e.target.closest('.w');if(!b||checked)return;chosen.push(+b.dataset.w);draw()};
+ V.querySelector('.slots').onclick=e=>{const b=e.target.closest('.w');if(!b||checked)return;chosen.splice(+b.dataset.s,1);draw()};
+ V.querySelector('#chk').onclick=()=>{if(checked){next();return}checked=true;const ok=chosen.map(w=>toks[w]).join(' ')===toks.join(' ');
+  if(!ok)chosen=toks.map((_,i)=>i);done(p,3,ok);draw()};
+ V.querySelector('#quit').onclick=home;draw()}
+function done(p,m,ok){grade(cid(p.i,m),ok);if(ok)score++;else miss.push(cid(p.i,m));save();
+ const full=p.w.map(w=>w.t).join(' ')+p.end;
+ V.querySelector('#fb').innerHTML=`<div class="fb ${ok?'okk':'koo'}"><b>${ok?'Bravo !':'Pas tout à fait.'}</b> ${ok?'':'Elle revient demain, avec une phrase jumelle.'}
+ <span class="tip">💡 ${esc(TIP[p.tag])}</span><span class="tip"><b>${esc(full)}</b> · ${esc(p.fr)}</span></div>`;
+ V.querySelector('#chk').textContent=qi+1<Q.length?'Continuer':'Voir mon bilan'}
+function next(){qi++;if(qi<Q.length)ask();else bilan()}
+function bilan(){const t=today(),cur=S.lv;S.h.push({d:t,s:score,n:Q.length,lv:cur});let up=false;
+ const last=S.h.filter(h=>h.lv===cur&&h.n>=10).slice(-2);const seen=P.filter(q=>q.lv===cur&&st(cid(q.i,1))).length,need=Math.ceil(P.filter(q=>q.lv===cur).length*2/3);
+ if(cur<2&&last.length===2&&last.every(h=>h.s>=8)&&seen>=need){S.lv=cur+1;up=true}
+ const flag=S.flag;S.flag=null;save();
+ const buckets={1:[],3:[],7:[]};Object.entries(S.c).forEach(([id,c])=>{if(c.done)return;const g=c.d-t;const k=g<=1?1:g<=3?3:g<=7?7:0;if(k&&buckets[k].length<3)buckets[k].push(id)});
+ const nm=id=>{const [pi,m]=id.split('-').map(Number);return `<em>${esc(P[pi].w.map(w=>w.t).join(' '))}</em> · ${MODES[m].toLowerCase()}`};
+ V.innerHTML=`<div class="hero">${logo}<span class="pill">Expérience du jour · ${Q.length} phrases</span><div class="big">${score} / ${Q.length}</div>
+ <p class="soft">${up?`🎉 Niveau ${S.lv} ouvert : ${LVNAME[S.lv].toLowerCase()} !`:score>=8?'Très belle séance. Encore une comme ça et le niveau suivant peut s\'ouvrir.':'Chaque erreur est une expérience : elle revient au bon moment.'}</p></div>
+ ${flag?`<div class="card" style="background:var(--adv)"><h3>🔎 Un point à travailler</h3><p>Tu confonds souvent <b>${esc(NATS[flag.split('>')[0]])}</b> et <b>${esc(NATS[flag.split('>')[1]]||'')}</b>. Demain, une petite série de 5 phrases sur ce seul point.</p></div>`:''}
+ <div class="card"><h3>Ce qui revient</h3><ul class="rev">${[[1,'Demain'],[3,'Dans 3 jours'],[7,'Dans 7 jours']].map(([k,l])=>buckets[k].map(id=>`<li><b>${l}</b> · ${nm(id)}</li>`).join('')).join('')||'<li>Rien pour l\'instant : tout est réussi.</li>'}</ul></div>
+ <button class="go" id="bk" style="margin-top:14px">Retour à l'accueil</button>`;
+ V.querySelector('#bk').onclick=home}
+/* ---------- liste à valider (#liste) ---------- */
+function liste(){V.innerHTML=`<div class="hero">${logo}<h1>🧪 Syntax Lab · les 60 phrases</h1><p class="soft">Liste à valider avant la mise en ligne. Vocabulaire des leçons TPS 1 à 15 (articles, pluriels, be, présent en -ing, questions, démonstratifs, can, pronoms compléments, some / any, have got, possession).</p><div class="legend" style="justify-content:center">${Object.keys(NAT).map(k=>`<span class="n-${k}">${NAT[k]}</span>`).join('')}</div></div>
+ ${[1,2].map(l=>`<div class="card"><h2>Niveau ${l} · ${LVNAME[l]}</h2><table><tbody>${P.filter(p=>p.lv===l).map((p,j)=>`<tr><td class="small" style="width:2.2em">${p.i+1}</td><td><div class="chips">${p.w.map((w,i)=>`<span class="n-${w.n}">${esc(w.t)}${i===p.w.length-1?esc(p.end):''}</span>`).join('')}</div>
+ <div class="blk">${p.b.map(b=>`<span><b>${esc(p.w.slice(b.a,b.z+1).map(w=>w.t).join(' '))}</b> · ${esc(FUN[b.f][0])}</span>`).join('')}</div>
+ <div class="small" style="margin-top:4px">${esc(p.fr)} · 💡 ${esc(TIP[p.tag])}</div></td></tr>`).join('')}</tbody></table></div>`).join('')}
+ <p class="small" style="margin-top:12px">Chaque phrase sert 3 fois : nature des mots, fonction des blocs, remise en ordre.</p><button class="go alt" id="bk">Retour à l'accueil</button>`;V.querySelector('#bk').onclick=()=>{home();scrollTo(0,0)}}
+const route=()=>location.hash==='#liste'?liste():home();
+window.SB={P,get S(){return S},today,FUN};
+window.addEventListener('hashchange',route);route();
+}</script>
+</div>
